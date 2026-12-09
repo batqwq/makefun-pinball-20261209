@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aetherium Observatory · Celestial Pinball</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<main id="cabinet">
+  <header><span class="seal">✦</span><div><p class="eyebrow">THE CELESTIAL INSTRUMENT COMPANY · EST. 1927</p><h1>AETHERIUM <span>OBSERVATORY</span></h1></div><div class="serial">PRECISION PINBALL<br><b>No. 007 / ZENITH SERIES</b></div></header>
+  <aside class="left panel">
+    <p class="eyebrow">EXPEDITION CONTROL</p><h2>Chase the<br><em>impossible light.</em></h2>
+    <div class="orbit-emblem">☉<span>PER ASPERA AD ASTRA</span></div>
+    <div class="section-title">01 / THE CELESTIAL CIRCUIT</div>
+    <ol class="missions"><li><b>A–R–C ROLLOVERS</b><span>Complete the sky · bonus up to 5×</span></li><li><b>CELESTIAL TARGETS</b><span>Drop the bank · open Eclipse lock</span></li><li><b>ECLIPSE SAUCER</b><span>Lock two stars · unleash three balls</span></li><li><b>SOLAR RAMP</b><span>Chain returns · collect the jackpot</span></li></ol>
+    <div class="section-title">02 / FLIGHT MANUAL</div>
+    <div class="controls"><p><kbd>←</kbd><kbd>→</kbd><span>Flippers · or A / D</span></p><p><kbd>SPACE</kbd><span>Hold, then release to launch</span></p><p><kbd>X</kbd><span>Nudge · third warning tilts</span></p><p><kbd>P</kbd><kbd>M</kbd><span>Pause / sound</span></p></div>
+    <p class="hint">Pilot’s note: catch the ball on a raised flipper. Release, then fire for the opposite orbit.</p>
+    <button id="start">BEGIN EXPEDITION <span>↗</span></button><div class="utility"><button id="sound">SOUND ON</button><button id="exhibit">EXHIBIT ↻</button></div>
+    <div class="maker">ORIGINAL TABLE · MECHANICAL SOUL<br>DESIGNED FOR THE NIGHT SKY</div>
+  </aside>
+  <section class="table-shell"><div class="table-top"><span>✦ AETHERIUM INSTRUMENT No. 007 ✦</span><i id="status">ATTRACT · PRESS ENTER TO PLAY</i></div><canvas id="table" width="640" height="720" aria-label="Celestial pinball playfield"></canvas><div class="apron"><span>◉ LEFT FLIPPER</span><b>KEEP YOUR EYES ON THE STARS</b><span>RIGHT FLIPPER ◉</span></div><div id="overlay" hidden></div></section>
+  <aside class="right panel"><p class="eyebrow">BRASS & LIGHT / BACKGLASS</p><h2 class="backglass">TOTAL ENERGY</h2><div class="scorebox"><div id="score">00000000</div><span>QUANTA COLLECTED</span></div><div class="readout"><span>BEST OBSERVATION</span><b id="best">2,840,000</b></div>
+    <div class="section-title">BONUS MULTIPLIER</div><div id="multipliers" class="multiplier"><b>1×</b><b>2×</b><b>3×</b><b>4×</b><b>5×</b></div>
+    <div class="ballrow"><span>EXPEDITION BALL</span><b id="balls">● ○ ○</b></div>
+    <div id="mode" class="mode">SOLAR ECLIPSE<span>THREE-BALL MULTIBALL</span></div>
+    <div class="meters"><div><span>SOLAR RAMPS</span><b id="ramps">00</b></div><div><span>STAR BUMPERS</span><b id="bumpers">00</b></div><div><span>TARGET BANKS</span><b id="banks">00</b></div><div><span>JACKPOTS</span><b id="jackpots">00</b></div></div>
+    <div class="saver" id="saver">◈ BALL SAVER ACTIVE <span>12 SEC</span></div>
+    <div class="section-title">OBSERVATORY LEGENDS</div><div id="leaders"></div>
+    <div class="launch-row"><button id="launch">HOLD TO LAUNCH ↓</button><div class="gauge"><i id="tension"></i></div></div><p class="footer-note">480 Hz PRECISION · PROCEDURAL AUDIO</p>
+  </aside>
+  <footer><span>✧ A WORLD BUILT FROM LIGHT, BRASS & MOMENTUM</span><span id="message">Two captured stars. One extraordinary eclipse.</span><span>OFFLINE / ORIGINAL / 2026</span></footer>
+</main><script type="module" src="src/game-loop.js"></script>
+</body></html>
