@@ -2,7 +2,7 @@ import { TABLE,WALLS,BUMPERS,LANES,TARGETS,SAUCER,RAMP,FLIPPERS,pointOnPath } fr
 export class RigidBodyPinball {
   constructor(rules){this.rules=rules;this.balls=[];this.flippers=FLIPPERS.map(f=>({...f,angle:f.rest,omega:0}));this.held=[false,false];this.charge=0;this.charging=false;this.serial=0;this.effects=[];this.spawn();}
   spawn(x=584,y=642,vx=0,vy=0){const b={id:++this.serial,x,y,vx,vy,r:8,trail:[],cooldowns:{},inLane:x>570,launched:x<=570,ramp:null};this.balls.push(b);return b;}
-  launch(){const b=this.balls.find(b=>b.inLane&&!b.launched&&b.y>540);if(b){b.vy=-900-this.charge*570;b.vx=-12;b.launched=true;b.launchPower=this.charge;b.inLane=true;this.rules.saver=Math.max(this.rules.saver,12);this.rules.audio.play('launch');}this.charge=0;this.charging=false;}
+  launch(){const b=this.balls.find(b=>b.inLane&&!b.launched&&b.y>540);if(b){b.vy=-900-this.charge*570;b.vx=-12;b.launched=true;b.launchPower=this.charge;b.inLane=true;this.rules.initialLaunch();this.rules.audio.play('launch');}this.charge=0;this.charging=false;}
   hit(b,key,fn,delay=.18){if((b.cooldowns[key]||0)>this.rules.time)return; b.cooldowns[key]=this.rules.time+delay;fn();}
   spark(x,y,color='#ffd48a'){for(let i=0;i<12;i++)this.effects.push({x,y,vx:Math.cos(i*2.4)*100,vy:Math.sin(i*2.4)*100,life:.45,color});}
   // Continuous swept capsule contact prevents a fast ball tunneling through a rail or flipper.

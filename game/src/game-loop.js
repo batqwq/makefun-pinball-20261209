@@ -5,6 +5,7 @@ import {CelestialTableRenderer} from './table-renderer.js';
 import {CabinetHUD} from './hud-controller.js';
 import {CabinetInput} from './input-controller.js';
 export class AetheriumObservatory {
+  get mode(){return this.attract?'attract':this.rules.over?'gameover':'playing';}
   constructor(){this.audio=new ObservatorySynth();this.rules=new CelestialRules(this.audio);this.world=new RigidBodyPinball(this.rules);this.renderer=new CelestialTableRenderer(document.getElementById('table'));this.hud=new CabinetHUD(this);this.input=new CabinetInput(this);this.paused=false;this.exhibitIndex=0;this.exhibit(0);this.last=performance.now();this.accumulator=0;this.frame=this.frame.bind(this);requestAnimationFrame(this.frame);window.addEventListener('resize',()=>this.resize());this.resize();}
   resize(){document.documentElement.style.setProperty('--cabinet-scale',Math.min(innerWidth/1280,innerHeight/800));}
   start(){this.rules.loadScores();this.rules.reset();this.world=new RigidBodyPinball(this.rules);this.attract=false;this.paused=false;this.accumulator=0;document.querySelector('.table-shell').classList.remove('paused');document.getElementById('start').textContent='RESTART EXPEDITION ↗';this.hud.update();}
