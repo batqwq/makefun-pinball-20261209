@@ -3,11 +3,15 @@ export const BUMPERS = [{x:280,y:220,r:30},{x:382,y:240,r:30},{x:318,y:318,r:31}
 export const LANES = [{x:238,y:112,name:'A'},{x:320,y:100,name:'R'},{x:402,y:112,name:'C'}];
 export const TARGETS = [{x:137,y:327},{x:157,y:352},{x:177,y:377}];
 export const SAUCER = {x:130,y:188,r:22};
-export const RAMP = [{x:465,y:464},{x:493,y:395},{x:516,y:316},{x:518,y:228},{x:498,y:159},{x:459,y:135},{x:431,y:161},{x:436,y:211},{x:460,y:275},{x:456,y:345},{x:417,y:400},{x:385,y:459}];
+// Elevated guides are separate collision layers and end above the original inlanes.
+export const RAMP = [{x:465,y:464},{x:490,y:388},{x:492,y:312},{x:452,y:252},{x:365,y:219},{x:260,y:202},{x:168,y:210},{x:101,y:279},{x:83,y:380},{x:88,y:475},{x:113,y:561},{x:143,y:583}];
+export const LUNAR_RAMP = [{x:409,y:326},{x:338,y:294},{x:250,y:275},{x:210,y:230},{x:239,y:180},{x:328,y:165},{x:428,y:182},{x:508,y:239},{x:536,y:342},{x:535,y:453},{x:515,y:539},{x:493,y:581}];
 // A radius-4 rail ends tangent to the radius-10 pivot. Its end cap is
 // contained in the pivot, leaving one continuous downhill contact surface.
-export const FLIPPERS = [{x:211,y:625,length:100,rest:.32,active:-.49,side:0},{x:429,y:625,length:100,rest:Math.PI-.32,active:Math.PI+.49,side:1}];
-export const INLANES = FLIPPERS.map((pivot,i)=>{
+// A >36-unit resting tip gap clears both radius-10 rubbers plus the ball diameter.
+// Pivot locations and tangent inlane geometry remain exactly the proven v2 profile.
+export const FLIPPERS = [{x:211,y:625,length:94,rest:.32,active:-.49,side:0},{x:429,y:625,length:94,rest:Math.PI-.32,active:Math.PI+.49,side:1},{x:523,y:371,length:70,rest:Math.PI-.23,active:Math.PI+.62,side:1}];
+export const INLANES = FLIPPERS.slice(0,2).map((pivot,i)=>{
   const ax=i===0?62:533,ay=i===0?575:572;
   const dx=ax-pivot.x,dy=ay-pivot.y,d2=dx*dx+dy*dy;
   const radius=6,scale=radius*Math.sqrt(d2-radius*radius)/d2;

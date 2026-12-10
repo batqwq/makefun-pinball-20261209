@@ -1,0 +1,28 @@
+// Original painted enamel: cached once, then illuminated by the live renderer.
+export function paintObservatoryMural(c){
+  const line=(pts,color,w=1)=>{c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=w;c.stroke();};
+  const ring=(x,y,r,color,w=1)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.strokeStyle=color;c.lineWidth=w;c.stroke();};
+  const label=(s,x,y,size,color)=>{c.font=`${size}px Georgia`;c.textAlign='center';c.fillStyle=color;c.fillText(s,x,y);};
+  const g=c.createLinearGradient(0,0,600,720);g.addColorStop(0,'#174947');g.addColorStop(.4,'#47695a');g.addColorStop(.7,'#af8150');g.addColorStop(1,'#243f3b');c.fillStyle=g;c.fillRect(0,0,640,720);
+  c.save();c.translate(320,432);
+  for(let i=0;i<64;i++){const a=i*Math.PI/32;c.beginPath();c.moveTo(Math.cos(a)*53,Math.sin(a)*53);c.lineTo(Math.cos(a-.012)*700,Math.sin(a-.012)*700);c.lineTo(Math.cos(a+.026)*700,Math.sin(a+.026)*700);c.closePath();c.fillStyle=i%2?'#e5b9692b':'#f9cf8538';c.fill();}
+  for(const r of [60,65,104,110,178,186,246,252,304])ring(0,0,r,'#e0be7680',r===186?4:1);
+  for(let i=0;i<120;i++){const a=i*Math.PI/60,r=i%10?247:240;line([[Math.sin(a)*r,Math.cos(a)*r],[Math.sin(a)*253,Math.cos(a)*253]],'#ebc989',i%10?1:2);}
+  const symbols=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  for(let i=0;i<12;i++){const a=i*Math.PI/6;label(symbols[i],Math.sin(a)*218,-Math.cos(a)*218+5,24,'#dfc68f');line([[Math.sin(a)*188,-Math.cos(a)*188],[Math.sin(a)*243,-Math.cos(a)*243]],'#173e3977',2);}
+  for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?76:112;c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(a-.1)*52,-Math.cos(a-.1)*52);c.lineTo(Math.sin(a)*r,-Math.cos(a)*r);c.closePath();c.fillStyle=i%2?'#183d3e':'#edd093';c.fill();}
+  ring(0,0,46,'#f3d99c',3);label('☉',0,15,46,'#e7c27a');c.restore();
+  // Flanking Art Deco fan blades, cloud curls, and planetary chart lines.
+  for(const side of [-1,1]){c.save();c.translate(side<0?29:611,44);c.scale(side<0?1:-1,1);
+    for(let i=0;i<7;i++)line([[0,500],[12+i*9,380],[13+i*9,64],[85,9]],i%2?'#edc481':'#35554e',i%2?2:4);
+    for(let j=0;j<9;j++){c.beginPath();c.ellipse(38+(j%3)*16,120+j*49,20,9,-.4,0,Math.PI*1.7);c.strokeStyle='#dcb77188';c.lineWidth=1.3;c.stroke();}
+    c.restore();}
+  for(let i=0;i<105;i++){const x=55+i*173%510,y=67+i*127%555;c.fillStyle=i%4?'#f3dba577':'#fff1cc';c.fillRect(x,y,i%4?1:2,i%4?1:2);if(i%9===0)line([[x-5,y],[x+5,y]],'#f7dda8');}
+  const stars=[[150,160],[230,181],[279,155],[334,173],[388,150],[445,183]];line(stars,'#f1ce9d77');stars.forEach(([x,y])=>{ring(x,y,4,'#f5d791');});
+  label('THE CELESTIAL INSTRUMENT',320,22,10,'#f4d796');label('PER ASPERA AD ASTRA',320,33,6,'#c6c49b');
+  label('A E T H E R I U M',320,552,22,'#193d3a');label('O B S E R V A T O R Y',320,570,10,'#ebd49f');
+  // Engraved brass scrollwork below the slingshot plastics.
+  for(const side of [-1,1]){c.save();c.translate(side<0?153:487,505);c.scale(side,1);for(let i=0;i<4;i++){c.beginPath();c.moveTo(-32,64);c.bezierCurveTo(65,24,-54,-41,9,-46-i*5);c.strokeStyle=i%2?'#edd19a':'#775a37';c.lineWidth=i%2?1:4;c.stroke();}c.restore();}
+  for(const y of [603,687])line([[152,y],[248,y-10],[320,y-2],[392,y-10],[488,y]],'#d7b975',2);
+  label('SOLAR',421,474,8,'#ffdf99');label('LUNAR',371,347,8,'#d1fff4');label('TWO STARS • ONE ECLIPSE',320,686,10,'#e8d4a6');
+}
