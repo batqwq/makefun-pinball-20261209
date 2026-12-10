@@ -1,5 +1,9 @@
 # Aetherium Observatory · Grand Conjunction Edition
 
+[![make.fun · best-pinball-game-20261208-1600](https://make.fun/badge/best-pinball-game-20261208-1600.svg)](https://make.fun/bounty/best-pinball-game-20261208-1600?utm_source=github&utm_medium=readme&utm_campaign=best-pinball-game-20261208-1600)
+[![rank](https://make.fun/badge/best-pinball-game-20261208-1600/batqwq/makefun-pinball-20261209/rank.svg)](https://make.fun/bounty/best-pinball-game-20261208-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-pinball-game-20261208-1600)
+[![reward](https://make.fun/badge/best-pinball-game-20261208-1600/batqwq/makefun-pinball-20261209/reward.svg)](https://make.fun/bounty/best-pinball-game-20261208-1600?utm_source=github&utm_medium=readme&utm_campaign=best-pinball-game-20261208-1600)
+
 V4 is an original, offline widebody celestial pinball cabinet: brass wireforms, sapphire crystal, chrome steel balls, an engraved astrolabe and an illuminated four-mission star chart. The cabinet fits exactly 1280×800: a 980px table and 288px backglass panel. Everything is procedural Canvas, CSS and WebAudio, with no dependencies, external fonts, downloaded artwork or network requests.
 
 Serve `game/` with any local static HTTP server and open it in desktop Chrome. Enter or **Begin expedition** starts a three-ball game. A/D or the arrow keys operate the lower flippers; the right control also operates the upper flipper. Hold/release Space or the Launch button to plunge. X nudges, P pauses, and M toggles both effects and the quiet celestial ambient pad. Pointer input on either table half operates that side's flippers. Restart and Play Again reset the expedition. Local Top Five records survive restart.
